@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Word / PDF 转换器</title>
+  <link rel="stylesheet" href="app.css?v=7.3">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><span class="mark" aria-hidden="true">W</span><strong>Word / PDF 转换器</strong></div>
+      <span class="privacy">仅在本机处理</span>
+    </div>
+  </header>
+  <main>
+    <div class="panel">
+      <div class="controls">
+        <div class="actions">
+          <label class="button primary">
+            选择 Word 文件（可多选）
+            <input id="file" type="file" multiple accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          </label>
+          <button id="export" disabled>转为 PDF 文档</button>
+        </div>
+        <div id="info" class="info" role="status"></div>
+      </div>
+      <div class="workspace">
+        <nav aria-labelledby="files-title">
+          <h2 id="files-title" class="aside-title">文件导航</h2>
+          <p id="empty-files" class="muted">暂无文件</p>
+          <ul id="files" class="nav-items"></ul>
+        </nav>
+        <section class="work" aria-label="Word 文档预览">
+          <div id="viewport" class="viewport">
+            <div id="empty" class="empty">
+              <div class="drop-hint">
+                <div class="illustration" aria-hidden="true"><span>DOCX</span><i></i><i></i><i></i></div>
+                <h1>将 Word 文件拖到这里</h1>
+                <p>支持 .docx 格式，可一次选择多个文件。</p>
+                <button id="browse" class="browse" type="button">浏览文件</button>
+                <small>预览只读 · PDF 按预览生成</small>
+              </div>
+            </div>
+            <div id="document" class="document-sheet" hidden></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="docstyles"></div><style id="printstyles"></style>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="font-layout.js?v=7"></script>
+  <script src="vendor/docx-preview.min.js?v=7"></script>
+  <script src="preview.js?v=7.2"></script>
+  <script src="local-pdf.js?v=7.4"></script>
+  <script src="app.js?v=7.3"></script>
+</body>
+</html>
